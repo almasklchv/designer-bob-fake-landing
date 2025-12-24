@@ -1,0 +1,117 @@
+Build a Next.js 14 (App Router) + TypeScript app with TailwindCSS + shadcn/ui.
+Goal: one clean landing page + a simple “fake demo” flow that feels magical. No real AI, no backend.
+
+PAGES / ROUTES (ONLY THESE):
+1) "/" — Landing (single page, 2 screens/sections + 1 CTA)
+2) "/demo" — Fake-demo flow (form → generating → results inside the same page)
+
+DESIGN / STYLE:
+- YC/Vercel minimal aesthetic: whitespace, subtle borders, soft shadows, premium typography
+- Responsive, mobile-first, accessible
+- Use shadcn/ui: Button, Card, Input, Label, Separator, Badge, Progress, Sonner toast
+- Use Lucide icons
+- Subtle animations (CSS or Framer Motion): fade/slide, smooth reveal
+- No external APIs, no auth, no DB
+
+IMPORTANT CTA RULE:
+- Use ONLY ONE CTA across the whole product:
+  Choose ONE label and use it everywhere: either “Book demo” OR “Join waitlist”.
+  (Pick “Book demo” by default if not specified.)
+- That single CTA always navigates to /demo.
+
+LANDING ("/") — EXACT STRUCTURE:
+Screen 1 — What it is & for who:
+- H1: “Designer Bob — brand kit in minutes”
+- Subtext: “Logo, colors, and social-ready visuals — generated from your startup name and niche.”
+- For who: “Founders, makers, small teams without a designer”
+- ONE CTA button (same global CTA): “Book demo” (or “Join waitlist”)
+
+Screen 2 — How it works (3 steps):
+- Step 1: “Enter startup name + niche”
+- Step 2: “Bob generates logo + palette”
+- Step 3: “See how your brand looks on social”
+Use a clean 3-step component (cards or timeline) with icons.
+
+EXPERIMENT / HYPOTHESIS (REQUIRED on landing):
+Add a small “Experiment” card section near the bottom:
+- Title: “Hypothesis”
+- Hypothesis text (1–2 lines): e.g.
+  “Founders without a designer will trust the product more after a <60s ‘wow’ demo and will leave contact details.”
+- “How we measure” bullets:
+  - CTR: clicks on the main CTA
+  - Completion rate: % who finish the demo (reach results)
+  - Sign-ups: % who submit email at the end (mock)
+  - Willingness to pay: clicks on “Unlock export — $19” (mock)
+Keep it short and product-minded.
+
+FAKE-DEMO FLOW ("/demo") — REQUIRED UX:
+STATE A) Form:
+- Card with inputs (required):
+  - Startup name
+  - Niche
+- Submit button: “Generate”
+- Validate inputs with inline errors.
+
+STATE B) Generating (2–4 seconds “magic”):
+- Show title: “Generating your brand kit…”
+- Progress bar (0 → 100%)
+- Step list changing every ~700–900ms:
+  1) Analyzing niche
+  2) Creating color system
+  3) Designing logo mark
+  4) Composing social mock
+- After finished, animate into Results state.
+
+STATE C) Results screen (must include all 3 deliverables):
+1) Logo (mock/AI/placeholder):
+- Clean SVG logo derived from initials (1–2 letters) inside a circle.
+- Primary palette color as fill, subtle outline, premium look.
+
+2) Color palette (3–5 squares):
+- Show 3–5 squares with hex codes.
+- Clicking copies hex to clipboard and shows toast “Copied”.
+
+3) Poster / social mock:
+- Square 1:1 poster mock that uses palette in a gradient background
+- Includes: brand name, niche-based tagline, small “@brandname” handle
+- Looks convincing and “magical” even though it’s fake.
+
+EXPERIMENT / HYPOTHESIS (REQUIRED in demo too):
+At the bottom of results, add a small “Experiment note” card:
+- “Hypothesis” (same as landing)
+- “What we’d measure” (CTR, completion, sign-ups, willingness to pay)
+
+MOCK MEASUREMENT (NO BACKEND):
+Implement lightweight client-only tracking (local state + localStorage):
+- Track events:
+  - cta_click
+  - demo_started
+  - demo_completed
+  - email_submitted
+  - wtp_clicked (“Unlock export”)
+- Provide a tiny “Metrics (local)” panel (collapsible) showing counts for this user session/device.
+This makes it feel like a real experiment without any backend.
+
+EMAIL + WTP MOCK (to validate hypothesis):
+On results screen include:
+- Email input + button “Notify me” (stores email in localStorage, show success toast)
+- Button “Unlock export — $19” (opens modal “Coming next iteration”, but counts as willingness-to-pay click)
+
+DETERMINISTIC GENERATION (NO REAL AI):
+Implement /lib/brand.ts:
+- hashString(input) -> number seed
+- generatePalette(seed) -> 3–5 hex colors via HSL→hex
+- initials(name) -> 1–2 letters
+- generateTagline(seed, niche) -> short tagline templates
+Return: { seed, name, niche, initials, palette, tagline }
+
+Same inputs MUST generate same palette/logo/tagline every time.
+
+DELIVERABLE:
+Generate all necessary files for a running Next.js app:
+- app/page.tsx (landing)
+- app/demo/page.tsx (flow with 3 states)
+- components: Steps, LogoMark (SVG), PaletteGrid, SocialPoster, ExperimentCard, MetricsPanel
+- lib/brand.ts (generator)
+- Use shadcn/ui properly
+- Ensure it compiles and runs.
