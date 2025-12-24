@@ -125,7 +125,6 @@ export default function Demo() {
 
         </main>
       </div>
-      <MetricsPanel />
     </div>
   );
 }

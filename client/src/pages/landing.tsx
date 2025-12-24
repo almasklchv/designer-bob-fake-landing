@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Box, Check, Palette, Sparkles } from "lucide-react";
-import { ExperimentCard } from "@/components/experiment-card";
-import { MetricsPanel, trackEvent } from "@/components/metrics-panel";
+import { trackEvent } from "@/components/metrics-panel";
 
 export default function Landing() {
   const handleCtaClick = () => {
@@ -83,11 +82,7 @@ export default function Landing() {
             ))}
           </div>
         </section>
-
-        <ExperimentCard />
       </main>
-
-      <MetricsPanel />
     </div>
   );
 }
